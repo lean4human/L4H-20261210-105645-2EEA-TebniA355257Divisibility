@@ -24,6 +24,30 @@
           "value": "命题按原文排除例外列 k=4。Lean 表述保留所有自然数行、正性与排除假设、有理系数对象以及整除等价的两个方向。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero row and column one are included. Column zero and column four are excluded. The rectangular examples and the original conjecture cover indices beyond the triangular listing.",
+        "correspondence": {
+          "conclusion": "Each allowed coefficient is represented by an integer and is divisible by its column precisely when the column is nonprime.",
+          "correspondence": "The frozen Lean proposition uses the source formal series and quantifier scope, encodes integrality with an equal integer, and asserts the same biconditional.",
+          "definitions": "The NAME and MAPLE sections specify the logarithm and inverse row power, with coefficient extraction from their product and factorial scaling by the column.",
+          "hypotheses": "Both indices are natural, each row including zero is allowed, and the column is positive and different from four.",
+          "reviewer": "site-review-30yNB4qNIQiPzktsrHo2DU1xZLxNdcfvwFHqsn3vJOI",
+          "scope": "This is the second COMMENTS conjecture in the source entry. The prime residue, interpolating polynomials and even row prime quotient are independent conjectures in that entry.",
+          "source_statement": "The second conjecture in COMMENTS of OEIS entry A355257 asks for the prime and nonprime classification of divisibility of its logarithmic coefficients."
+        },
+        "dependencies": "The frozen target imports the Mathlib formal power series logarithm. The reviewed proof cites the fixed Trureturing result registered for this conjecture.",
+        "domains": "Coefficients lie in the rationals, row and column indices are natural, and the witness and divisor are used as integers.",
+        "evidence": {
+          "audit_sha256": "354106002cf1d58775792f5283c27a485a02282600534170da3e4ee8f4f27acc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4925a459dc24f8029a240684dbd1f69475840566054403744f4a740b7a636c64"
+        },
+        "nonvacuity": "Row zero and columns one and two satisfy the assumptions. The source lists coefficients one and three there, respectively.",
+        "preparer": "site-publication-3f5d91a4e22ea226ea4644f60830ce040423025e",
+        "reviewer": "site-review-30yNB4qNIQiPzktsrHo2DU1xZLxNdcfvwFHqsn3vJOI",
+        "source_sha256": "f343afc5bcbdb983e3f4ebc4b43406806c8b101b3130981c1f57b88341e09021",
+        "target_digest": "1cc789b4717dde53164c4558b5c5b907728ffe1dcb0899ccdaf1ce04037db063"
+      },
       "source": {
         "authors": [
           "Peter Luschny",
@@ -35,7 +59,7 @@
         "revision": "3f5d91a4e22ea226ea4644f60830ce040423025e",
         "sha256": "f343afc5bcbdb983e3f4ebc4b43406806c8b101b3130981c1f57b88341e09021"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cc789b4717dde53164c4558b5c5b907728ffe1dcb0899ccdaf1ce04037db063"
     }
   }
