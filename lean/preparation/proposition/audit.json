@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In row zero the inverse row power is one, so the coefficient is drawn from this logarithm itself.",
+      "clause": "formal-log",
+      "conclusion": "The resulting rational formal series is the numerator of the generating series used for each row.",
+      "definitions": "The inverse of one minus twice the variable is multiplied by one minus the variable before taking the formal logarithm.",
+      "dependencies": "Mathlib rational formal power series provide multiplication, inverse and the formal logarithm used by the frozen definition.",
+      "hypotheses": "Both linear series have constant coefficient one. The denominator has a formal inverse and the logarithm is taken at a series with constant coefficient one.",
+      "nonvacuity": "The source gives a nonzero first coefficient in row zero, consistent with a logarithm with zero constant term.",
+      "quantifiers": "The same fixed logarithm is used for every pair of natural row and column indices.",
+      "scope_and_credit": "The OEIS NAME and MAPLE fields give the logarithm in the entry coauthored by Peter Luschny and Mélika Tebni.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source example includes entries beyond the triangular listing even in row zero. Its generating series specifies the same expression there.",
+      "clause": "factorial-scaled-coefficient",
+      "conclusion": "The Lean coefficient has exactly the normalization and the generating series used for the array in the original conjecture.",
+      "definitions": "Coefficient extraction acts on the whole product of the logarithm and the inverse of the row power. The column factorial scales the rational result.",
+      "dependencies": "The coefficient operator, formal series product and inverse and natural factorial are Mathlib operations. The fixed upstream coefficient uses those same operations.",
+      "hypotheses": "The inverse row power is defined since its base has constant coefficient one, including when the row exponent is zero.",
+      "nonvacuity": "The row zero, column one entry is one in the source table, giving a defined coefficient at an admissible pair.",
+      "quantifiers": "The coefficient definition accepts both indices as naturals and is defined on every pair used by the conjecture.",
+      "scope_and_credit": "The NAME and MAPLE sections of the Luschny and Tebni entry supply the definition. COMMENTS applies it to all the rows in the claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row and the first column are admissible. The zero column and the fourth column are excluded. The source table gives entries with column greater than row.",
+      "clause": "indices-and-exception",
+      "conclusion": "The two implications preserve exactly the range over which the source requires an integer witness and the divisibility equivalence.",
+      "definitions": "The type of the row index expresses nonnegativity. The two Lean implications encode the positive column bound and the explicit exception.",
+      "dependencies": "Natural number order and inequality express the source guards. The target does not use any array indexing bound from the listing format.",
+      "hypotheses": "The second COMMENTS conjecture admits all nonnegative rows and requires the column to be at least one and different from four.",
+      "nonvacuity": "Row zero and column one satisfy the domain and both column hypotheses, as do row zero and the prime column two.",
+      "quantifiers": "The outer Lean binders range independently over every natural row and every natural column.",
+      "scope_and_credit": "These are the guards in the second COMMENTS conjecture. The prime residue and even row quotient are separately worded conjectures in the same entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses cover the zero row and column one. The source table gives one for that pair, and the guards exclude columns zero and four.",
+      "clause": "integer-witness",
+      "conclusion": "The witness must represent the very array entry appearing in the source divisibility assertion. Injectivity of the integer cast makes this representative unique.",
+      "definitions": "Casting the integer witness to the rationals makes its equality with the coefficient well typed and fixes the integer used in divisibility.",
+      "dependencies": "Lean uses the integer to rational cast to express integrality. The fixed upstream result supplies its representing integer using the proved coefficient equality.",
+      "hypotheses": "The witness is part of the conclusion under the positive column and fourth column guards. Integrality is not assumed.",
+      "nonvacuity": "For the source example at row zero and column one, the integer one is the witness and also satisfies the required equivalence.",
+      "quantifiers": "For each admissible row and column, Lean requires an integer witness depending on that pair.",
+      "scope_and_credit": "The witness records the integer meaning of the OEIS divisibility claim. The representing integer construction belongs to the later Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column one is nonprime and divides its coefficient. Column two is prime. The example value ninety in row zero, column four illustrates the excluded case.",
+      "clause": "divisibility-criterion",
+      "conclusion": "Divisibility implies nonprimality and nonprimality implies divisibility. The fixed theorem proves the affirmative biconditional for the same witness.",
+      "definitions": "Divisibility is integer divisibility with the cast of the column as divisor. Nonprimality is the negation of natural number primality.",
+      "dependencies": "The target uses integer divisibility and natural primality. The archived Trureturing result supplies both directions together with coefficient integrality.",
+      "hypotheses": "The source uses a positive column other than four. There is no additional condition on the row or the primality of the column.",
+      "nonvacuity": "In the zero row the first coefficient is one and the second is three. These give admissible examples on the nonprime and prime sides of the criterion.",
+      "quantifiers": "The equivalence holds for every admissible row and column using the witness fixed by the coefficient equality.",
+      "scope_and_credit": "The biconditional is the second conjecture in the Luschny and Tebni OEIS entry. Trureturing supplies the later full proof of this assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4925a459dc24f8029a240684dbd1f69475840566054403744f4a740b7a636c64",
+  "repository": "lean4human/L4H-20261210-105645-2EEA-TebniA355257Divisibility",
+  "reviewer_operation": "site-review-30yNB4qNIQiPzktsrHo2DU1xZLxNdcfvwFHqsn3vJOI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second conjecture in the COMMENTS section states the entire equivalence for every nonnegative row and every positive column except the fourth. The NAME expression and the MAPLE coefficient extraction agree on the factorial, the formal logarithm and the inverse row power. The example table displays columns beyond the triangular listing even in row zero, confirming the domain explicitly used in COMMENTS. The frozen manuscript and Lean retain this domain and both directions, with equality to an integer making the source divisibility statement precise. The three other conjectures in the same section have their own wording and scopes.",
+  "source_digest": "f343afc5bcbdb983e3f4ebc4b43406806c8b101b3130981c1f57b88341e09021",
+  "target_id": "proposition"
+}
